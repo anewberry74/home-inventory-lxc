@@ -1,0 +1,23 @@
+<tr hx-trigger='cancel' class='editing' hx-get="/inventory/{{ inventory_item.id }}/edit">
+    <td><input type="text" name="name" value="{{ inventory_item.name or '' }}"></td>
+    <td><input type="text" name="hostname" value="{{ inventory_item.hostname or '' }}"></td>
+    <td><input type="text" name="ip" value="{{ inventory_item.ip or '' }}"></td>
+    <td><input type="text" name="mac_address" value="{{ inventory_item.mac_address or '' }}"></td>
+    <td><input type="text" name="vlan" value="{{ inventory_item.vlan or '' }}"></td>
+    <td><input type="text" name="device_type" value="{{ inventory_item.device_type or '' }}"></td>
+    <td><input type="text" name="role" value="{{ inventory_item.role or '' }}"></td>
+    <td><input type="text" name="location" value="{{ inventory_item.location or '' }}"></td>
+    <td><input type="text" name="url" value="{{ inventory_item.url or '' }}"></td>
+    <td><input type="text" name="notes" value="{{ inventory_item.notes or '' }}"></td>
+    <td>
+        <button class="btn-action save" type="submit"
+            hx-patch="/inventory/{{ inventory_item.id }}"
+            hx-include="closest tr"
+            title="Save">
+            <i class="fa-solid fa-check"></i>
+        </button>
+        <button class="btn-action cancel" type="button" onclick="window.location.reload();" title="Cancel">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </td>
+</tr>

@@ -1,0 +1,42 @@
+{% set type_map = {
+    'Router': 'router', 'Switch': 'switch', 'Server': 'server',
+    'NAS': 'nas', 'SBC': 'sbc', 'TV': 'tv', 'Mobile': 'mobile',
+    'Laptop': 'laptop', 'Access Point': 'ap', 'Printer': 'printer'
+} %}
+<tr>
+    <td class="device-name">{{ item.name }}</td>
+    <td class="text-mono">{{ item.hostname or '—' }}</td>
+    <td class="text-mono">{{ item.ip or '—' }}</td>
+    <td class="text-mono">{{ item.mac_address or '—' }}</td>
+    <td>{% if item.vlan %}<span class="type-badge type-default">{{ item.vlan }}</span>{% else %}—{% endif %}</td>
+    <td>
+        {% if item.device_type %}
+        <span class="type-badge type-{{ type_map.get(item.device_type, 'default') }}">{{ item.device_type }}</span>
+        {% else %}—{% endif %}
+    </td>
+    <td>{{ item.role or '—' }}</td>
+    <td>{{ item.location or '—' }}</td>
+    <td>
+        {% if item.url %}
+        <a href="{{ item.url }}" target="_blank" class="url-link" title="{{ item.url }}">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        {% else %}—{% endif %}
+    </td>
+    <td class="wrap text-muted">{{ item.notes or '—' }}</td>
+    <td>
+        <button class="btn-action edit" title="Edit"
+            hx-get="/inventory/{{ item.id }}/edit"
+            hx-trigger="edit"
+            onClick="let editing = document.querySelector('.editing')
+                     if(editing) { htmx.trigger(editing, 'cancel') }
+                     htmx.trigger(this, 'edit')">
+            <i class="fa-solid fa-pencil"></i>
+        </button>
+        <button class="btn-action delete" title="Delete"
+            hx-confirm="Delete {{ item.name }}?"
+            hx-delete="/inventory/{{ item.id }}">
+            <i class="fa-regular fa-trash-can"></i>
+        </button>
+    </td>
+</tr>

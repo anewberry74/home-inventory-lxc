@@ -1,0 +1,14 @@
+{% if inventory %}
+    {% for item in inventory %}
+    {% include 'row.html' %}
+    {% endfor %}
+{% else %}
+<tr>
+    <td colspan="11">
+        <div class="empty-state">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            No devices match your search.
+        </div>
+    </td>
+</tr>
+{% endif %}

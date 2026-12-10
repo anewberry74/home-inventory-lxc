@@ -1,0 +1,25 @@
+<tr class="editing">
+    <td><input type="text" name="name" placeholder="Name"></td>
+    <td><input type="text" name="hostname" placeholder="Hostname"></td>
+    <td><input type="text" name="ip" placeholder="192.168.1.x"></td>
+    <td><input type="text" name="mac_address" placeholder="xx:xx:xx:xx:xx:xx"></td>
+    <td><input type="text" name="vlan" placeholder="VLAN"></td>
+    <td><input type="text" name="device_type" placeholder="Type"></td>
+    <td><input type="text" name="role" placeholder="Role"></td>
+    <td><input type="text" name="location" placeholder="Location"></td>
+    <td><input type="text" name="url" placeholder="http://..."></td>
+    <td><input type="text" name="notes" placeholder="Notes"></td>
+    <td>
+        <button class="btn-action save"
+            hx-post="/inventory/add"
+            hx-include="closest tr"
+            title="Save">
+            <i class="fa-solid fa-check"></i>
+        </button>
+        <button class="btn-action cancel" type="button"
+            onclick="this.closest('tr').remove();"
+            title="Cancel">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </td>
+</tr>
