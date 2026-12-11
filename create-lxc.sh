@@ -5,9 +5,9 @@ set -e
 CT_ID=100
 HOSTNAME="home-inventory"
 CORES=1
-MEMORY=512
+MEMORY=1024
 SWAP=512
-DISK="local-lvm:4"
+DISK="disk2:4"
 BRIDGE="vmbr0"
 TEMPLATE="ubuntu-26.10-standard_26.10-1_amd64.tar.zst"
 STORAGE="local"
