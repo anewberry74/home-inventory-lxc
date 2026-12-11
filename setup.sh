@@ -3,6 +3,9 @@ set -e
 
 echo "==> Installing system dependencies..."
 apt-get update -qq
+apt-get install -y software-properties-common
+add-apt-repository ppa:deadsnakes/ppa -y
+apt-get update -qq
 apt-get install -y python3.12 python3.12-venv python3.12-dev nginx build-essential
 
 echo "==> Creating service user..."
