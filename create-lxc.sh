@@ -9,7 +9,7 @@ MEMORY=512
 SWAP=512
 DISK="local-lvm:4"
 BRIDGE="vmbr0"
-TEMPLATE="ubuntu-26.04-standard_26.04.1-1_amd64.tar.zst"
+TEMPLATE="ubuntu-26.10-standard_26.10-1_amd64.tar.zst"
 STORAGE="local"
 REPO="https://github.com/anewberry74/home-inventory-lxc.git"
 # ──────────────────────────────────────────────────────────────
