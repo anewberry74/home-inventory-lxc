@@ -36,16 +36,16 @@ pct create ${CT_ID} ${TEMPLATE_PATH} \
     --features nesting=1 \
     --onboot 1
 
-echo "==> Setting root password..."
-read -s -p "Enter root password for the LXC: " CT_PASSWORD
-echo
-pct set ${CT_ID} --password "${CT_PASSWORD}"
-
 echo "==> Starting container..."
 pct start ${CT_ID}
 
 echo "==> Waiting for container to boot..."
 sleep 5
+
+echo "==> Setting root password..."
+read -s -p "Enter root password for the LXC: " CT_PASSWORD
+echo
+pct exec ${CT_ID} -- bash -c "echo 'root:${CT_PASSWORD}' | chpasswd"
 
 echo "==> Installing git..."
 pct exec ${CT_ID} -- bash -c "apt-get update -qq && apt-get install -y git"
