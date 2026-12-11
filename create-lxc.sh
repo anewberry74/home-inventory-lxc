@@ -2,7 +2,7 @@
 set -e
 
 # ── Configuration ─────────────────────────────────────────────
-CT_ID=100
+CT_ID=105
 HOSTNAME="home-inventory"
 CORES=1
 MEMORY=1024
