@@ -45,7 +45,7 @@ async def read_item(
     # HTMX partial — return just the rows
     if request.headers.get("HX-Request"):
         return templates.TemplateResponse(
-            "rows.html", {"request": request, "inventory": inventory}
+            request, "rows.html", {"inventory": inventory}
         )
 
     all_items = session.exec(select(models.Inventory)).all()
@@ -56,8 +56,8 @@ async def read_item(
         "locations": len(set(i.location for i in all_items if i.location)),
     }
     return templates.TemplateResponse(
-        "inventory.html",
-        {"request": request, "inventory": inventory, "stats": stats,
+        request, "inventory.html",
+        {"inventory": inventory, "stats": stats,
          "search": search, "sort": sort, "order": order},
     )
 
@@ -66,9 +66,8 @@ async def read_item(
 def get_inventory_ui(request: Request, session: Session = Depends(get_session)):
     inventory = session.exec(select(models.Inventory)).all()
     return templates.TemplateResponse(
-        "table_row.html", {"request": request, "inventory": inventory}
+        request, "table_row.html", {"inventory": inventory}
     )
-
 
 
 @inventory_ui.get("/inventory/{item_id}/edit", include_in_schema=False)
@@ -79,8 +78,8 @@ async def edit_inventory_item(
     if not inventory_item:
         raise HTTPException(status_code=404, detail="Item not found")
     return templates.TemplateResponse(
-        "edit_inventory_form.html",
-        {"request": request, "inventory_item": inventory_item},
+        request, "edit_inventory_form.html",
+        {"inventory_item": inventory_item},
     )
 
 
@@ -169,4 +168,4 @@ async def update_inventory_item(
     session.add(inventory_item)
     session.commit()
     session.refresh(inventory_item)
-    return templates.TemplateResponse("row.html", {"request": request, "item": inventory_item})
+    return templates.TemplateResponse(request, "row.html", {"item": inventory_item})
