@@ -16,13 +16,13 @@ Source repo (Docker/dev): [home-inventory](https://github.com/anewberry74/home-i
 
 ## First-time Setup
 
-SSH into the LXC, then:
+SSH into your Proxmox host and run:
 
 ```bash
-git clone https://github.com/anewberry74/home-inventory-lxc.git
-cd home-inventory-lxc
-sudo bash setup.sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/anewberry74/home-inventory-lxc/main/create-lxc.sh)"
 ```
+
+That's it. The script downloads and runs — no cloning needed on the Proxmox host.
 
 The script will:
 1. Install Python 3, nginx, and pip
