@@ -3,7 +3,7 @@ set -e
 
 echo "==> Installing system dependencies..."
 apt-get update -qq
-apt-get install -y python3 python3-pip python3-venv nginx build-essential cargo
+apt-get install -y python3.12 python3.12-venv python3.12-dev nginx build-essential
 
 echo "==> Creating service user..."
 id -u inventory &>/dev/null || useradd -r -s /bin/false inventory
@@ -14,8 +14,8 @@ cp -r app/* /opt/home-inventory/app/
 cp requirements.txt /opt/home-inventory/
 
 echo "==> Setting up Python virtual environment..."
-python3 -m venv /opt/home-inventory/venv
-/opt/home-inventory/venv/bin/pip install --quiet -r /opt/home-inventory/requirements.txt
+python3.12 -m venv /opt/home-inventory/venv
+/opt/home-inventory/venv/bin/pip install -r /opt/home-inventory/requirements.txt
 
 echo "==> Setting permissions..."
 chown -R inventory:inventory /opt/home-inventory
