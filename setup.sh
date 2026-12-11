@@ -3,7 +3,7 @@ set -e
 
 echo "==> Installing system dependencies..."
 apt-get update -qq
-apt-get install -y python3 python3-pip python3-venv nginx
+apt-get install -y python3 python3-pip python3-venv nginx build-essential cargo
 
 echo "==> Creating service user..."
 id -u inventory &>/dev/null || useradd -r -s /bin/false inventory
