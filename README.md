@@ -8,7 +8,7 @@ Source repo (Docker/dev): [home-inventory](https://github.com/anewberry74/home-i
 
 ## Requirements
 
-- Proxmox LXC running Debian 12 or Ubuntu 24.04
+- Proxmox LXC running Ubuntu 26.04.1 LTS
 - LXC must have its own IP on your network
 - Root or sudo access inside the LXC
 
