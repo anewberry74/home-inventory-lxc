@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLANs — Home Network Inventory</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/font-awesome/css/all.min.css">
+    <script src="/static/js/htmx.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', saved);
+        })();
+    </script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="app-navbar">
+    <div class="brand">
+        <i class="fa-solid fa-network-wired"></i>
+        Home Network Inventory
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <a href="/inventory" class="nav-link"><i class="fa-solid fa-server me-1"></i>Devices</a>
+        <a href="/vlans" class="nav-link active"><i class="fa-solid fa-sitemap me-1"></i>VLANs</a>
+        <a href="/docs" target="_blank" class="btn-api-link">
+            <i class="fa-solid fa-code"></i> API Docs
+        </a>
+        <button class="btn-theme" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
+</nav>
+
+<div class="container-fluid px-4 py-4">
+
+    <!-- Stats row -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-sitemap"></i></div>
+                <div>
+                    <div class="stat-value">{{ total }}</div>
+                    <div class="stat-label">Total VLANs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table card -->
+    <div class="table-card">
+        <div class="table-card-header">
+            <h6><i class="fa-solid fa-sitemap me-2 text-muted"></i>VLANs</h6>
+            <button class="btn-add" hx-get="/vlans/add" hx-target="#vlan-table-body" hx-swap="beforeend">
+                <i class="fa-solid fa-plus"></i> Add VLAN
+            </button>
+        </div>
+        <div class="table-scroll">
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>VLAN ID</th>
+                        <th>Name</th>
+                        <th>Subnet</th>
+                        <th>Gateway</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="vlan-table-body" hx-target="closest tr" hx-swap="outerHTML swap:1s">
+                    {% if vlans %}
+                        {% for vlan in vlans %}
+                        {% include 'vlan_row.html' %}
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-sitemap"></i>
+                                    No VLANs yet. Add your first VLAN to get started.
+                                </div>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleTheme() {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-bs-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+        const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+        document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateThemeIcon);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<tr>
+    <td><span class="type-badge type-default">{{ vlan.vlan_id }}</span></td>
+    <td class="device-name">{{ vlan.name or '—' }}</td>
+    <td class="text-mono">{{ vlan.subnet or '—' }}</td>
+    <td class="text-mono">{{ vlan.gateway or '—' }}</td>
+    <td class="text-muted wrap">{{ vlan.description or '—' }}</td>
+    <td>
+        <button class="btn-action edit" title="Edit"
+            hx-get="/vlans/{{ vlan.id }}/edit"
+            hx-trigger="edit"
+            onClick="let editing = document.querySelector('.editing')
+                     if(editing) { htmx.trigger(editing, 'cancel') }
+                     htmx.trigger(this, 'edit')">
+            <i class="fa-solid fa-pencil"></i>
+        </button>
+        <button class="btn-action delete" title="Delete"
+            hx-confirm="Delete VLAN {{ vlan.vlan_id }}?"
+            hx-delete="/vlans/{{ vlan.id }}">
+            <i class="fa-regular fa-trash-can"></i>
+        </button>
+    </td>
+</tr>

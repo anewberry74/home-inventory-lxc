@@ -1,0 +1,18 @@
+<tr hx-trigger='cancel' class='editing' hx-get="/vlans/{{ vlan.id }}/edit">
+    <td><input type="number" name="vlan_id" value="{{ vlan.vlan_id or '' }}"></td>
+    <td><input type="text" name="name" value="{{ vlan.name or '' }}"></td>
+    <td><input type="text" name="subnet" value="{{ vlan.subnet or '' }}" placeholder="e.g. 192.168.10.0/24"></td>
+    <td><input type="text" name="gateway" value="{{ vlan.gateway or '' }}" placeholder="e.g. 192.168.10.1"></td>
+    <td><input type="text" name="description" value="{{ vlan.description or '' }}"></td>
+    <td>
+        <button class="btn-action save" type="submit"
+            hx-patch="/vlans/{{ vlan.id }}"
+            hx-include="closest tr"
+            title="Save">
+            <i class="fa-solid fa-check"></i>
+        </button>
+        <button class="btn-action cancel" type="button" onclick="window.location.reload();" title="Cancel">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </td>
+</tr>

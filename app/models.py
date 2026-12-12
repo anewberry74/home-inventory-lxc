@@ -38,3 +38,19 @@ class InventoryItems(InventoryBase):
 
 class InventoryUpdate(InventoryBase):
     pass
+
+
+class VlanBase(SQLModel):
+    vlan_id: int | None = Field(default=None, index=True)
+    name: str | None = Field(default=None)
+    subnet: str | None = Field(default=None)
+    gateway: str | None = Field(default=None)
+    description: str | None = Field(default=None)
+
+
+class Vlan(VlanBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+
+
+class VlanUpdate(VlanBase):
+    pass

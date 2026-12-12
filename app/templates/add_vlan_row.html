@@ -1,0 +1,20 @@
+<tr>
+    <td><input type="number" name="vlan_id" placeholder="10" required></td>
+    <td><input type="text" name="name" placeholder="Management"></td>
+    <td><input type="text" name="subnet" placeholder="192.168.10.0/24"></td>
+    <td><input type="text" name="gateway" placeholder="192.168.10.1"></td>
+    <td><input type="text" name="description" placeholder="Description"></td>
+    <td>
+        <button class="btn-action save" type="submit"
+            hx-post="/vlans/add"
+            hx-include="closest tr"
+            title="Save">
+            <i class="fa-solid fa-check"></i>
+        </button>
+        <button class="btn-action cancel" type="button"
+            onclick="this.closest('tr').remove()"
+            title="Cancel">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </td>
+</tr>
